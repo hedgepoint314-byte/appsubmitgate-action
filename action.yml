@@ -1,0 +1,28 @@
+name: AppSubmitGate
+description: Check Apple, Google Play, and Chrome store submission evidence
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  target:
+    description: Store target (auto, apple, play, or chrome)
+    default: auto
+  path:
+    description: Project directory relative to the checked-out workspace
+    default: "."
+  fail-on:
+    description: Minimum severity that fails the check (critical, high, medium, or low)
+    default: high
+  policy-url:
+    description: Public privacy policy URL
+  api-url:
+    description: AppSubmitGate API origin
+    default: https://appsubmitgate.com
+  token:
+    description: Optional AppSubmitGate Pro scan token
+  comment:
+    description: Post a status-only comment on a pull request using the workflow's GITHUB_TOKEN
+    default: "false"
+runs:
+  using: node24
+  main: packages/github-action/dist/index.js
